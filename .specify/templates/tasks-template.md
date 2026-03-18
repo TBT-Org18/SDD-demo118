@@ -8,9 +8,9 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Per Constitution - No automated testing (unit, integration, E2E) required. Manual testing via User Scenarios in spec.md. Test tasks below are marked and should be REMOVED for this project.
 
-**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+**Organization**: Tasks are grouped by user story to enable independent implementation and manual testing of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -49,8 +49,8 @@ description: "Task list template for feature implementation"
 **Purpose**: Project initialization and basic structure
 
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T002 Initialize [language] project with [framework] dependencies (minimal per constitution)
+- [ ] T003 [P] Configure code formatting/style tools (no testing framework needed per constitution)
 
 ---
 
@@ -62,9 +62,9 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
+- [ ] T004 Setup data storage layer (if needed)
+- [ ] T005 [P] Implement authentication/authorization layer (if needed)
+- [ ] T006 [P] Setup routing and middleware structure (if needed)
 - [ ] T007 Create base models/entities that all stories depend on
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
@@ -151,15 +151,13 @@ Examples of foundational tasks (adjust based on your project):
 **Purpose**: Improvements that affect multiple user stories
 
 - [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
+- [ ] TXXX Code cleanup and refactoring (per Clean Code standards)
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX Accessibility/responsiveness verification (per Constitution)
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 
----
-
-## Dependencies & Execution Order
+⚠️ **NOTE**: Automated unit tests, integration tests, and e2e tests are NOT included per Constitution.
 
 ### Phase Dependencies
 

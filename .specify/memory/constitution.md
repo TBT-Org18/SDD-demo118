@@ -1,50 +1,46 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Contact App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simple UX-First Design
+Every feature must prioritize user experience simplicity above all else. User interfaces MUST be intuitive with minimal cognitive load. Navigation MUST be self-explanatory; if users require documentation to understand core flows, the design is too complex. Forms MUST be minimal—fewer fields, clearer labels, inline validation. Mobile-first approach enforced to ensure simplicity scales across all devices.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Clean Code Standards
+Code MUST be readable, maintainable, and self-documenting. Complexity requires explicit justification in comments or design documentation. Follow established coding conventions for the chosen language/framework. Name variables, functions, and classes declaratively. Avoid nested logic deeper than 3 levels; extract to separate functions when exceeded. Unnecessary abstractions prohibited—start simple, refactor only when patterns emerge.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Responsive & Accessible UI
+Every component MUST render correctly on mobile (320px+), tablet, and desktop viewports using responsive CSS breakpoints. Semantic HTML required; screen reader compatibility enforced for all interactive elements. Color contrast ratios MUST meet WCAG AA standards (4.5:1 for text). No image-only navigation; text alternatives required for all visual content.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Minimal Dependencies
+External library additions require documented justification. Prefer native browser/framework APIs when functional equivalent exists. Each dependency addition MUST lower total codebase complexity or significantly improve maintainability. No dependency just for "convenience"—build core functionality in-house if minimal. Regularly audit and remove unused dependencies.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. No Automated Testing
+Unit tests, integration tests, and end-to-end tests are explicitly NOT required. Confidence in quality is achieved through code review, manual testing, and clear documentation. Focus QA effort on user-facing feature validation and edge case manual verification.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Technology Stack:**
+- Frontend framework chosen for simplicity and minimal dependencies (e.g., vanilla JavaScript, lightweight framework)
+- No build toolchain unless absolutely necessary; prefer static deployments
+- Version code to match feature releases; use semantic versioning (MAJOR.MINOR.PATCH)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Code Organization:**
+- Feature-based folder structure for clarity
+- Single-responsibility functions/components
+- No unused code; remove dead branches before merge
+- Comment non-obvious logic; code is not "self-documenting" for business logic
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Performance & Usability:**
+- Initial page load MUST complete in <3 seconds on 4G networks
+- Components MUST remain responsive (no janky animations or sluggish interactions)
+- Accessibility checks required before feature completion
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all development guidelines and is non-negotiable. Every feature, code change, and design decision MUST align with the core principles. Violations discovered post-merge MUST be refactored immediately.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process:** Propose changes with rationale and impact assessment. Review and ratify as a team before implementation.
+
+**Compliance Verification:** Code reviews MUST include explicit checks against these principles. Complexity tradeoffs MUST be documented and approved.
+
+**Version**: 1.0.0 | **Ratified**: 2026-03-18 | **Last Amended**: 2026-03-18
