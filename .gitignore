@@ -1,0 +1,42 @@
+# OS and Editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.swo
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Node.js (if ever used)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Python (if ever used)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build artifacts
+dist/
+build/
+*.min.js.map
+*.min.css.map
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Miscellaneous
+.DS_Store*
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
